@@ -43,8 +43,8 @@ function startPlanning() {
 }
 
 function updateCard(dir = 0) {
-    if (isAnimating) return;
-    isAnimating = true;
+    if (dir !== 0 && isAnimating) return;
+    if (dir !== 0) isAnimating = true;
     
     const card = document.getElementById('active-card');
     const data = destinations[index];
@@ -59,7 +59,7 @@ function updateCard(dir = 0) {
         document.getElementById('city-vibe').innerText = data.vibe;
         document.getElementById('city-desc').innerText = `"${data.desc}"`;
         document.getElementById('city-visit').innerHTML = data.visit.map(v => `<li>• ${v}</li>`).join('');
-        document.getElementById('city-do').innerHTML = data.adventure.map(d => `<li>• ${d}</li>`).join('');
+        document.getElementById('city-do').innerHTML = data.do.map(d => `<li>• ${d}</li>`).join('');
         
         const item = selected.find(s => s.id === data.id);
         const btn = document.getElementById('add-btn');
@@ -70,14 +70,16 @@ function updateCard(dir = 0) {
         document.getElementById('days-label').innerText = days;
         document.querySelector('input[type=range]').value = days;
 
-        card.classList.remove('card-next', 'card-prev');
-        void card.offsetWidth; 
-        card.classList.add('card-active');
-        
-        const randomRot = (Math.random() * 2 - 1).toFixed(1); 
-        card.style.transform = `rotate(${randomRot}deg)`;
-        
-        setTimeout(() => isAnimating = false, 800);
+        if (dir !== 0) {
+            card.classList.remove('card-next', 'card-prev');
+            void card.offsetWidth; 
+            card.classList.add('card-active');
+            
+            const randomRot = (Math.random() * 2 - 1).toFixed(1); 
+            card.style.transform = `rotate(${randomRot}deg)`;
+            
+            setTimeout(() => isAnimating = false, 800);
+        }
     }, dir === 0 ? 0 : 400);
 }
 
