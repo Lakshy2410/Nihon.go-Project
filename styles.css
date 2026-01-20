@@ -1,0 +1,67 @@
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; 
+    margin: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.intro-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.drawer-closed {
+    transform: translateX(100%);
+}
+
+.card-stage {
+    perspective: 2000px;
+}
+
+.floating-card {
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, box-shadow 0.4s;
+    transform-style: preserve-3d;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.card-next {
+    transform: translateX(-20%) rotateY(15deg) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.card-prev {
+    transform: translateX(20%) rotateY(-15deg) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.card-active {
+    animation: cardIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cardIn {
+    from {
+        transform: scale(0.9) translateY(30px) rotateY(5deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0) rotateY(0);
+        opacity: 1;
+    }
+}
